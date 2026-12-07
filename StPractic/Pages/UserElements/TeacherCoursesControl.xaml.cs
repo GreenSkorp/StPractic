@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -28,14 +28,23 @@ public void LoadTeacherCourses()
                 {
                     int teacherId = MainWindow.CurrentUser.id;
 
+                    // Администратор управляет курсами всех преподавателей.
+                    bool seeAll = RoleHelper.IsAdmin(MainWindow.CurrentUser);
+                    var teacherNames = seeAll
+                        ? db.users.ToDictionary(u => u.id, u => u.full_name)
+                        : new System.Collections.Generic.Dictionary<int, string>();
+
                     var list = db.courses
-                        .Where(c => c.teacher_id == teacherId)
+                        .Where(c => seeAll || c.teacher_id == teacherId)
                         .ToList()
                         .Select(c => new TeacherCourseItem
                         {
                             CourseId = c.id,
                             Title = c.title,
-                            StudentsText = db.enrollments.Count(e => e.course_id == c.id) + " студентов",
+                            StudentsText = db.enrollments.Count(e => e.course_id == c.id) + " студентов"
+                                           + (seeAll && c.teacher_id != teacherId && teacherNames.ContainsKey(c.teacher_id)
+                                                ? " · преподаватель: " + teacherNames[c.teacher_id]
+                                                : ""),
                             StatusText = (c.description ?? "").Contains("<!--FROZEN-->") ? "● Заморожен" : "● Активен"
                         }).ToList();
 

@@ -17,7 +17,6 @@ namespace StPractic
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public lessons()
         {
-            this.exercises = new HashSet<exercises>();
             this.tests = new HashSet<tests>();
             this.user_progress = new HashSet<user_progress>();
         }
@@ -30,8 +29,6 @@ namespace StPractic
         public int duration { get; set; }
     
         public virtual courses courses { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<exercises> exercises { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<tests> tests { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

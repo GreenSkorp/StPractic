@@ -118,19 +118,7 @@ namespace StPractic.Pages
                         }
                     }
 
-                    // Упражнения
-                    var exercises = db.exercises.Where(e => e.lesson_id == _lessonId).ToList();
-                    var exerciseItems = exercises.Select(e => new ExerciseItem
-                    {
-                        Id = e.id,
-                        TypeLabel = string.IsNullOrEmpty(e.type) ? "Упражнение" : e.type,
-                        Question = e.question,
-                        CorrectAnswer = e.correct_answer ?? ""
-                    }).ToList();
-
-                    ExercisesList.ItemsSource = exerciseItems;
-                    NoExercisesText.Visibility = exerciseItems.Any() ? Visibility.Collapsed : Visibility.Visible;
-                    if (!exerciseItems.Any()) ExercisesPanel.Visibility = Visibility.Collapsed;
+                    
 
                     // Тест
                     var test = db.tests.FirstOrDefault(t => t.lesson_id == _lessonId);

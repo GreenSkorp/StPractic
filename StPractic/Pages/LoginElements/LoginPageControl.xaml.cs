@@ -77,9 +77,9 @@ namespace StPractic.Pages.LoginElements
                     var navService = NavigationService.GetNavigationService(this);
                     if (navService != null)
                     {
-                        if (user.role == "Admin" || user.role == "Teacher")
+                        if (RoleHelper.IsAdmin(user) || RoleHelper.IsTeacher(user))
                         {
-                            MessageBox.Show($"Вы вошли как {user.role}.");
+                            MessageBox.Show($"Вы вошли как {user.role.name}.");
                             navService.Navigate(new CourseCatalogPage());
                         }
                         else

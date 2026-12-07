@@ -171,8 +171,7 @@ namespace StPractic.Pages
             }
             else
             {
-                if (currentUser.role == "User" || currentUser.role == "Студент" ||
-                    string.IsNullOrEmpty(currentUser.role))
+                if (RoleHelper.CanStudy(currentUser))
                 {
                     EnrollBtn.Visibility = Visibility.Visible;
                     EnrollBtn.Content = "Записаться на курс";
@@ -238,9 +237,7 @@ namespace StPractic.Pages
                     return;
                 }
 
-                string role = (user.role ?? "").ToLower();
-                bool isStaff = role == "teacher" || role == "преподаватель" ||
-                               role == "admin" || role == "администратор";
+                bool isStaff = RoleHelper.CanTeach(user);
 
                 if (!_isEnrolled && !isStaff)
                 {

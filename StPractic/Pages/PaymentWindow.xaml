@@ -2,11 +2,10 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Оплата курса"
-        Height="480" Width="500"
+        Height="600" Width="520"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
         Background="{DynamicResource BrushBackground}">
-
     <Grid Margin="25">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -14,7 +13,7 @@
         </Grid.RowDefinitions>
 
         <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
-            <StackPanel>
+            <StackPanel Margin="0,0,6,0">
                 <TextBlock Text="Оплата курса"
                            FontSize="22"
                            FontWeight="Bold"
@@ -48,58 +47,129 @@
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource BrushTextPrimary}"
                            Margin="0,0,0,8"/>
-
                 <ComboBox x:Name="PaymentMethodCombo"
                           Height="34"
                           SelectedIndex="0"
-                          Margin="0,0,0,15">
-                    <ComboBoxItem Content="Банковская карта"/>
-                    <ComboBoxItem Content="СБП"/>
-                    <ComboBoxItem Content="Электронный кошелёк"/>
+                          Margin="0,0,0,10"
+                          SelectionChanged="PaymentMethodCombo_SelectionChanged">
+                    <ComboBoxItem Content="Банковская карта" Tag="card"/>
+                    <ComboBoxItem Content="Электронный кошелёк" Tag="wallet"/>
+                    <ComboBoxItem Content="Номер телефона" Tag="phone"/>
                 </ComboBox>
 
-                <TextBlock Text="Номер карты"
-                           FontSize="13"
-                           Foreground="{DynamicResource BrushTextSecondary}"
-                           Margin="0,0,0,4"/>
-                <TextBox x:Name="CardNumberBox"
-                         Height="34"
-                         VerticalContentAlignment="Center"
-                         MaxLength="19"
-                         Margin="0,0,0,12"
-                         ToolTip="Например: 4276 1234 5678 9012"/>
+                <!-- ===== Банковская карта ===== -->
+                <StackPanel x:Name="CardPanel">
+                    <TextBlock Text="Номер карты"
+                               FontSize="13"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="CardNumberBox"
+                             Height="34"
+                             VerticalContentAlignment="Center"
+                             MaxLength="23"
+                             ToolTip="16 цифр, например: 4276 1234 5678 9012"
+                             PreviewTextInput="DigitsOnly_PreviewTextInput"
+                             TextChanged="CardNumberBox_TextChanged"/>
+                    <TextBlock Text="Имя владельца (как на карте, латиницей)"
+                               FontSize="13"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,12,0,4"/>
+                    <TextBox x:Name="CardHolderBox"
+                             Height="34"
+                             VerticalContentAlignment="Center"
+                             MaxLength="26"
+                             CharacterCasing="Upper"
+                             ToolTip="Например: IVAN IVANOV"
+                             PreviewTextInput="Holder_PreviewTextInput"/>
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                    <TextBlock Text="Срок (ММ/ГГ)"
+                               FontSize="13"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,0,0,4"/>
+                            <TextBox x:Name="ExpiryBox"
+                                     Height="34"
+                                     VerticalContentAlignment="Center"
+                                     MaxLength="5"
+                                     ToolTip="Например: 12/28"
+                                     PreviewTextInput="Expiry_PreviewTextInput"
+                                     TextChanged="ExpiryBox_TextChanged"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                    <TextBlock Text="CVC"
+                               FontSize="13"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,0,0,4"/>
+                            <TextBox x:Name="CvcBox"
+                                     Height="34"
+                                     VerticalContentAlignment="Center"
+                                     MaxLength="4"
+                                     ToolTip="3 цифры на обратной стороне карты"
+                                     PreviewTextInput="DigitsOnly_PreviewTextInput"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="CVC нужен только для проверки и нигде не сохраняется. В базе хранятся последние 4 цифры карты, имя владельца и срок действия."
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
 
-                <Grid Margin="0,0,0,10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="12"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                <!-- ===== Электронный кошелёк ===== -->
+                <StackPanel x:Name="WalletPanel" Visibility="Collapsed">
+                    <TextBlock Text="Платёжная система"
+                               FontSize="13"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,0,0,4"/>
+                    <ComboBox x:Name="WalletSystemCombo"
+                              Height="34"
+                              SelectedIndex="0"
+                              ToolTip="Выберите систему, в которой открыт кошелёк"
+                              SelectionChanged="WalletSystemCombo_SelectionChanged">
+                        <ComboBoxItem Content="ЮMoney"/>
+                        <ComboBoxItem Content="QIWI"/>
+                        <ComboBoxItem Content="WebMoney"/>
+                    </ComboBox>
+                    <TextBlock Text="Номер кошелька"
+                               FontSize="13"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,12,0,4"/>
+                    <TextBox x:Name="WalletNumberBox"
+                             Height="34"
+                             VerticalContentAlignment="Center"
+                             MaxLength="24"
+                             ToolTip="Номер кошелька в выбранной системе"
+                             PreviewTextInput="Wallet_PreviewTextInput"/>
+                    <TextBlock x:Name="WalletHintText"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
 
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="Срок (ММ/ГГ)"
-                                   FontSize="13"
-                                   Foreground="{DynamicResource BrushTextSecondary}"
-                                   Margin="0,0,0,4"/>
-                        <TextBox x:Name="ExpiryBox"
-                                 Height="34"
-                                 VerticalContentAlignment="Center"
-                                 MaxLength="5"
-                                 ToolTip="12/28"/>
-                    </StackPanel>
-
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text="CVC"
-                                   FontSize="13"
-                                   Foreground="{DynamicResource BrushTextSecondary}"
-                                   Margin="0,0,0,4"/>
-                        <TextBox x:Name="CvcBox"
-                                 Height="34"
-                                 VerticalContentAlignment="Center"
-                                 MaxLength="3"
-                                 ToolTip="123"/>
-                    </StackPanel>
-                </Grid>
+                <!-- ===== Номер телефона ===== -->
+                <StackPanel x:Name="PhonePanel" Visibility="Collapsed">
+                    <TextBlock Text="Номер телефона"
+                               FontSize="13"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="PhoneBox"
+                             Height="34"
+                             VerticalContentAlignment="Center"
+                             MaxLength="18"
+                             ToolTip="Например: +7 900 123-45-67"
+                             PreviewTextInput="Phone_PreviewTextInput"/>
+                    <TextBlock Text="Оплата спишется со счёта этого номера. Формат: +7 900 123-45-67."
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
 

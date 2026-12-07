@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -27,8 +27,9 @@ public void LoadTeacherStats()
                 using (var db = new KIPLangEntities())
                 {
                     int teacherId = MainWindow.CurrentUser.id;
+                    bool seeAll = RoleHelper.IsAdmin(MainWindow.CurrentUser);   // админ видит статистику всех курсов
 
-                    var myCourses = db.courses.Where(c => c.teacher_id == teacherId).ToList();
+                    var myCourses = db.courses.Where(c => seeAll || c.teacher_id == teacherId).ToList();
                     int coursesCount = myCourses.Count;
 
                     var courseIds = myCourses.Select(c => c.id).ToList();

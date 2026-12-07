@@ -9,7 +9,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="nvarchar" MaxLength="255" />
           <Property Name="description" Type="nvarchar" MaxLength="255" />
           <Property Name="icon_url" Type="nvarchar" MaxLength="255" />
@@ -18,7 +18,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="language_id" Type="int" Nullable="false" />
           <Property Name="teacher_id" Type="int" Nullable="false" />
           <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
@@ -31,27 +31,17 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="user_id" Type="int" Nullable="false" />
           <Property Name="course_id" Type="int" Nullable="false" />
           <Property Name="enrollment_date" Type="date" Nullable="false" />
           <Property Name="status" Type="nvarchar" MaxLength="255" Nullable="false" />
         </EntityType>
-        <EntityType Name="exercises">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="int" Nullable="false" />
-          <Property Name="lesson_id" Type="int" Nullable="false" />
-          <Property Name="type" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="question" Type="text" Nullable="false" />
-          <Property Name="correct_answer" Type="nvarchar" MaxLength="255" Nullable="false" />
-        </EntityType>
         <EntityType Name="languages">
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="code" Type="nvarchar" MaxLength="255" Nullable="false" />
         </EntityType>
@@ -59,7 +49,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="course_id" Type="int" Nullable="false" />
           <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="content" Type="text" Nullable="false" />
@@ -70,23 +60,37 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="user_id" Type="int" Nullable="false" />
           <Property Name="course_id" Type="int" Nullable="false" />
           <Property Name="amount" Type="decimal" Precision="18" Scale="0" Nullable="false" />
           <Property Name="payment_date" Type="date" Nullable="false" />
           <Property Name="status" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="method" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="card_holder" Type="nvarchar" MaxLength="100" />
+          <Property Name="card_number_masked" Type="nvarchar" MaxLength="25" />
+          <Property Name="card_expiry" Type="nvarchar" MaxLength="5" />
+          <Property Name="wallet_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="wallet_number" Type="nvarchar" MaxLength="50" />
+          <Property Name="phone_number" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="reviews">
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="user_id" Type="int" Nullable="false" />
           <Property Name="course_id" Type="int" Nullable="false" />
           <Property Name="rating" Type="int" Nullable="false" />
           <Property Name="comment" Type="text" />
           <Property Name="review_date" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -102,7 +106,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="question_id" Type="int" Nullable="false" />
           <Property Name="answer_text" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="is_correct" Type="bit" Nullable="false" />
@@ -111,7 +115,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="test_id" Type="int" Nullable="false" />
           <Property Name="question" Type="text" Nullable="false" />
           <Property Name="type" Type="nvarchar" MaxLength="255" Nullable="false" />
@@ -120,7 +124,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="user_id" Type="int" Nullable="false" />
           <Property Name="test_id" Type="int" Nullable="false" />
           <Property Name="score" Type="int" Nullable="false" />
@@ -130,7 +134,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="lesson_id" Type="int" Nullable="false" />
           <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
         </EntityType>
@@ -138,7 +142,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="user_id" Type="int" Nullable="false" />
           <Property Name="achievement_id" Type="int" Nullable="false" />
           <Property Name="date_received" Type="date" Nullable="false" />
@@ -147,7 +151,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="user_id" Type="int" Nullable="false" />
           <Property Name="lesson_id" Type="int" Nullable="false" />
           <Property Name="status" Type="nvarchar" MaxLength="255" Nullable="false" />
@@ -158,14 +162,13 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="login" Type="nvarchar(max)" Nullable="false" />
           <Property Name="full_name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="email" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="password_hash" Type="nvarchar(max)" Nullable="false" />
-          <Property Name="role" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="role_id" Type="int" Nullable="false" />
           <Property Name="registration_date" Type="date" Nullable="false" />
-          <Property Name="avatar_url" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <Association Name="FK__courses__languag__70DDC3D8">
           <End Role="languages" Type="Self.languages" Multiplicity="1" />
@@ -212,18 +215,6 @@
             </Principal>
             <Dependent Role="enrollments">
               <PropertyRef Name="user_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__exercises__lesso__534D60F1">
-          <End Role="lessons" Type="Self.lessons" Multiplicity="1" />
-          <End Role="exercises" Type="Self.exercises" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="lessons">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="exercises">
-              <PropertyRef Name="lesson_id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -395,15 +386,27 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_users_role">
+          <End Role="role" Type="Self.role" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Хранилище KIPLangModelContainer">
           <EntitySet Name="achievements" EntityType="Self.achievements" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="courses" EntityType="Self.courses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="enrollments" EntityType="Self.enrollments" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="exercises" EntityType="Self.exercises" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="languages" EntityType="Self.languages" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="lessons" EntityType="Self.lessons" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="payments" EntityType="Self.payments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="reviews" EntityType="Self.reviews" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="role" EntityType="Self.role" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="test_answers" EntityType="Self.test_answers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="test_questions" EntityType="Self.test_questions" Schema="dbo" store:Type="Tables" />
@@ -427,10 +430,6 @@
           <AssociationSet Name="FK__enrollmen__user___74AE54BC" Association="Self.FK__enrollmen__user___74AE54BC">
             <End Role="users" EntitySet="users" />
             <End Role="enrollments" EntitySet="enrollments" />
-          </AssociationSet>
-          <AssociationSet Name="FK__exercises__lesso__534D60F1" Association="Self.FK__exercises__lesso__534D60F1">
-            <End Role="lessons" EntitySet="lessons" />
-            <End Role="exercises" EntitySet="exercises" />
           </AssociationSet>
           <AssociationSet Name="FK__lessons__course___52593CB8" Association="Self.FK__lessons__course___52593CB8">
             <End Role="courses" EntitySet="courses" />
@@ -488,6 +487,10 @@
             <End Role="users" EntitySet="users" />
             <End Role="user_progress" EntitySet="user_progress" />
           </AssociationSet>
+          <AssociationSet Name="FK_users_role" Association="Self.FK_users_role">
+            <End Role="role" EntitySet="role" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
         </EntityContainer>
       </Schema>
     </edmx:StorageModels>
@@ -498,7 +501,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="icon_url" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
@@ -508,7 +511,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="language_id" Type="Int32" Nullable="false" />
           <Property Name="teacher_id" Type="Int32" Nullable="false" />
           <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
@@ -527,7 +530,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="user_id" Type="Int32" Nullable="false" />
           <Property Name="course_id" Type="Int32" Nullable="false" />
           <Property Name="enrollment_date" Type="DateTime" Nullable="false" Precision="0" />
@@ -535,22 +538,11 @@
           <NavigationProperty Name="courses" Relationship="Self.FK__enrollmen__cours__75A278F5" FromRole="enrollments" ToRole="courses" />
           <NavigationProperty Name="users" Relationship="Self.FK__enrollmen__user___74AE54BC" FromRole="enrollments" ToRole="users" />
         </EntityType>
-        <EntityType Name="exercises">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
-          <Property Name="lesson_id" Type="Int32" Nullable="false" />
-          <Property Name="type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="question" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="correct_answer" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="lessons" Relationship="Self.FK__exercises__lesso__534D60F1" FromRole="exercises" ToRole="lessons" />
-        </EntityType>
         <EntityType Name="languages">
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="code" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="courses" Relationship="Self.FK__courses__languag__70DDC3D8" FromRole="languages" ToRole="courses" />
@@ -559,14 +551,13 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="course_id" Type="Int32" Nullable="false" />
           <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="content" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="order_num" Type="Int32" Nullable="false" />
           <Property Name="duration" Type="Int32" Nullable="false" />
           <NavigationProperty Name="courses" Relationship="Self.FK__lessons__course___52593CB8" FromRole="lessons" ToRole="courses" />
-          <NavigationProperty Name="exercises" Relationship="Self.FK__exercises__lesso__534D60F1" FromRole="lessons" ToRole="exercises" />
           <NavigationProperty Name="tests" Relationship="Self.FK__tests__lesson_id__59FA5E80" FromRole="lessons" ToRole="tests" />
           <NavigationProperty Name="user_progress" Relationship="Self.FK__user_prog__lesso__59063A47" FromRole="lessons" ToRole="user_progress" />
         </EntityType>
@@ -574,12 +565,19 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="user_id" Type="Int32" Nullable="false" />
           <Property Name="course_id" Type="Int32" Nullable="false" />
           <Property Name="amount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
           <Property Name="payment_date" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="method" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="card_holder" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="card_number_masked" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="card_expiry" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="wallet_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="wallet_number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="phone_number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="courses" Relationship="Self.FK__payments__course__778AC167" FromRole="payments" ToRole="courses" />
           <NavigationProperty Name="users" Relationship="Self.FK__payments__user_i__5629CD9C" FromRole="payments" ToRole="users" />
         </EntityType>
@@ -587,7 +585,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="user_id" Type="Int32" Nullable="false" />
           <Property Name="course_id" Type="Int32" Nullable="false" />
           <Property Name="rating" Type="Int32" Nullable="false" />
@@ -595,6 +593,14 @@
           <Property Name="review_date" Type="DateTime" Nullable="false" Precision="0" />
           <NavigationProperty Name="courses" Relationship="Self.FK__reviews__course___00200768" FromRole="reviews" ToRole="courses" />
           <NavigationProperty Name="users" Relationship="Self.FK__reviews__user_id__7F2BE32F" FromRole="reviews" ToRole="users" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="users" Relationship="Self.FK_users_role" FromRole="role" ToRole="users" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -610,7 +616,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="question_id" Type="Int32" Nullable="false" />
           <Property Name="answer_text" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="is_correct" Type="Boolean" Nullable="false" />
@@ -620,7 +626,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="test_id" Type="Int32" Nullable="false" />
           <Property Name="question" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
@@ -631,7 +637,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="user_id" Type="Int32" Nullable="false" />
           <Property Name="test_id" Type="Int32" Nullable="false" />
           <Property Name="score" Type="Int32" Nullable="false" />
@@ -643,7 +649,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="lesson_id" Type="Int32" Nullable="false" />
           <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="lessons" Relationship="Self.FK__tests__lesson_id__59FA5E80" FromRole="tests" ToRole="lessons" />
@@ -654,7 +660,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="user_id" Type="Int32" Nullable="false" />
           <Property Name="achievement_id" Type="Int32" Nullable="false" />
           <Property Name="date_received" Type="DateTime" Nullable="false" Precision="0" />
@@ -665,7 +671,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="user_id" Type="Int32" Nullable="false" />
           <Property Name="lesson_id" Type="Int32" Nullable="false" />
           <Property Name="status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
@@ -678,18 +684,18 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="login" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="full_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="password_hash" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="role" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="role_id" Type="Int32" Nullable="false" />
           <Property Name="registration_date" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="avatar_url" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="courses" Relationship="Self.FK__courses__teacher__5165187F" FromRole="users" ToRole="courses" />
           <NavigationProperty Name="enrollments" Relationship="Self.FK__enrollmen__user___74AE54BC" FromRole="users" ToRole="enrollments" />
           <NavigationProperty Name="payments" Relationship="Self.FK__payments__user_i__5629CD9C" FromRole="users" ToRole="payments" />
           <NavigationProperty Name="reviews" Relationship="Self.FK__reviews__user_id__7F2BE32F" FromRole="users" ToRole="reviews" />
+          <NavigationProperty Name="role" Relationship="Self.FK_users_role" FromRole="users" ToRole="role" />
           <NavigationProperty Name="test_results" Relationship="Self.FK__test_resu__user___5BE2A6F2" FromRole="users" ToRole="test_results" />
           <NavigationProperty Name="user_achievements" Relationship="Self.FK__user_achi__user___01142BA1" FromRole="users" ToRole="user_achievements" />
           <NavigationProperty Name="user_progress" Relationship="Self.FK__user_prog__user___787EE5A0" FromRole="users" ToRole="user_progress" />
@@ -790,18 +796,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__exercises__lesso__534D60F1">
-          <End Role="lessons" Type="Self.lessons" Multiplicity="1" />
-          <End Role="exercises" Type="Self.exercises" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="lessons">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="exercises">
-              <PropertyRef Name="lesson_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK__tests__lesson_id__59FA5E80">
           <End Role="lessons" Type="Self.lessons" Multiplicity="1" />
           <End Role="tests" Type="Self.tests" Multiplicity="*" />
@@ -847,6 +841,18 @@
             </Principal>
             <Dependent Role="reviews">
               <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_users_role">
+          <End Role="role" Type="Self.role" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="role_id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -926,11 +932,11 @@
           <EntitySet Name="achievements" EntityType="Self.achievements" />
           <EntitySet Name="courses" EntityType="Self.courses" />
           <EntitySet Name="enrollments" EntityType="Self.enrollments" />
-          <EntitySet Name="exercises" EntityType="Self.exercises" />
           <EntitySet Name="languages" EntityType="Self.languages" />
           <EntitySet Name="lessons" EntityType="Self.lessons" />
           <EntitySet Name="payments" EntityType="Self.payments" />
           <EntitySet Name="reviews" EntityType="Self.reviews" />
+          <EntitySet Name="role" EntityType="Self.role" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="test_answers" EntityType="Self.test_answers" />
           <EntitySet Name="test_questions" EntityType="Self.test_questions" />
@@ -971,10 +977,6 @@
             <End Role="users" EntitySet="users" />
             <End Role="enrollments" EntitySet="enrollments" />
           </AssociationSet>
-          <AssociationSet Name="FK__exercises__lesso__534D60F1" Association="Self.FK__exercises__lesso__534D60F1">
-            <End Role="lessons" EntitySet="lessons" />
-            <End Role="exercises" EntitySet="exercises" />
-          </AssociationSet>
           <AssociationSet Name="FK__tests__lesson_id__59FA5E80" Association="Self.FK__tests__lesson_id__59FA5E80">
             <End Role="lessons" EntitySet="lessons" />
             <End Role="tests" EntitySet="tests" />
@@ -990,6 +992,10 @@
           <AssociationSet Name="FK__reviews__user_id__7F2BE32F" Association="Self.FK__reviews__user_id__7F2BE32F">
             <End Role="users" EntitySet="users" />
             <End Role="reviews" EntitySet="reviews" />
+          </AssociationSet>
+          <AssociationSet Name="FK_users_role" Association="Self.FK_users_role">
+            <End Role="role" EntitySet="role" />
+            <End Role="users" EntitySet="users" />
           </AssociationSet>
           <AssociationSet Name="FK__test_answ__quest__7C4F7684" Association="Self.FK__test_answ__quest__7C4F7684">
             <End Role="test_questions" EntitySet="test_questions" />
@@ -1057,17 +1063,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="exercises">
-            <EntityTypeMapping TypeName="KIPLangModel.exercises">
-              <MappingFragment StoreEntitySet="exercises">
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="lesson_id" ColumnName="lesson_id" />
-                <ScalarProperty Name="type" ColumnName="type" />
-                <ScalarProperty Name="question" ColumnName="question" />
-                <ScalarProperty Name="correct_answer" ColumnName="correct_answer" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="languages">
             <EntityTypeMapping TypeName="KIPLangModel.languages">
               <MappingFragment StoreEntitySet="languages">
@@ -1098,6 +1093,13 @@
                 <ScalarProperty Name="amount" ColumnName="amount" />
                 <ScalarProperty Name="payment_date" ColumnName="payment_date" />
                 <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="method" ColumnName="method" />
+                <ScalarProperty Name="card_holder" ColumnName="card_holder" />
+                <ScalarProperty Name="card_number_masked" ColumnName="card_number_masked" />
+                <ScalarProperty Name="card_expiry" ColumnName="card_expiry" />
+                <ScalarProperty Name="wallet_name" ColumnName="wallet_name" />
+                <ScalarProperty Name="wallet_number" ColumnName="wallet_number" />
+                <ScalarProperty Name="phone_number" ColumnName="phone_number" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1110,6 +1112,14 @@
                 <ScalarProperty Name="rating" ColumnName="rating" />
                 <ScalarProperty Name="comment" ColumnName="comment" />
                 <ScalarProperty Name="review_date" ColumnName="review_date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="role">
+            <EntityTypeMapping TypeName="KIPLangModel.role">
+              <MappingFragment StoreEntitySet="role">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1194,9 +1204,8 @@
                 <ScalarProperty Name="full_name" ColumnName="full_name" />
                 <ScalarProperty Name="email" ColumnName="email" />
                 <ScalarProperty Name="password_hash" ColumnName="password_hash" />
-                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
                 <ScalarProperty Name="registration_date" ColumnName="registration_date" />
-                <ScalarProperty Name="avatar_url" ColumnName="avatar_url" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

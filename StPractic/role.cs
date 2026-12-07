@@ -12,14 +12,18 @@ namespace StPractic
     using System;
     using System.Collections.Generic;
     
-    public partial class exercises
+    public partial class role
     {
-        public int id { get; set; }
-        public int lesson_id { get; set; }
-        public string type { get; set; }
-        public string question { get; set; }
-        public string correct_answer { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public role()
+        {
+            this.users = new HashSet<users>();
+        }
     
-        public virtual lessons lessons { get; set; }
+        public int id { get; set; }
+        public string name { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<users> users { get; set; }
     }
 }

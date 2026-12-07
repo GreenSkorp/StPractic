@@ -28,11 +28,11 @@ namespace StPractic
         public virtual DbSet<achievements> achievements { get; set; }
         public virtual DbSet<courses> courses { get; set; }
         public virtual DbSet<enrollments> enrollments { get; set; }
-        public virtual DbSet<exercises> exercises { get; set; }
         public virtual DbSet<languages> languages { get; set; }
         public virtual DbSet<lessons> lessons { get; set; }
         public virtual DbSet<payments> payments { get; set; }
         public virtual DbSet<reviews> reviews { get; set; }
+        public virtual DbSet<role> role { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<test_answers> test_answers { get; set; }
         public virtual DbSet<test_questions> test_questions { get; set; }

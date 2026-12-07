@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -27,11 +27,12 @@ public void LoadStudents()
                 using (var db = new KIPLangEntities())
                 {
                     int teacherId = MainWindow.CurrentUser.id;
+                    bool seeAll = RoleHelper.IsAdmin(MainWindow.CurrentUser);   // админ видит студентов всех курсов
 
                     var raw = (from e in db.enrollments
                                join c in db.courses on e.course_id equals c.id
                                join u in db.users on e.user_id equals u.id
-                               where c.teacher_id == teacherId
+                               where seeAll || c.teacher_id == teacherId
                                orderby e.enrollment_date descending
                                select new
                                {

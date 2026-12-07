@@ -25,7 +25,7 @@ namespace StPractic.Pages
             var user = MainWindow.CurrentUser;
             FullNameText.Text = user.full_name ?? "—";
             LoginText.Text = "@" + (user.login ?? "—");
-            RoleText.Text = GetRoleDisplayName(user.role);
+            RoleText.Text = GetRoleDisplayName(user.role.name);
             RegDateText.Text = "Дата регистрации: " + user.registration_date.ToString("dd.MM.yyyy");
         }
 
@@ -59,31 +59,36 @@ namespace StPractic.Pages
             TabModeration.Visibility = Visibility.Collapsed;
             TabAdminStats.Visibility = Visibility.Collapsed;
 
-            string role = (MainWindow.CurrentUser.role ?? "").ToLower();
+            var user = MainWindow.CurrentUser;
+            bool isAdmin = RoleHelper.IsAdmin(user);
+            bool canTeach = RoleHelper.CanTeach(user);
+            bool canStudy = RoleHelper.CanStudy(user);
 
-            if (role == "admin" || role == "администратор")
-            {
-                TabUsers.Visibility = Visibility.Visible;
-                TabAllCourses.Visibility = Visibility.Visible;
-                TabModeration.Visibility = Visibility.Visible;
-                TabAdminStats.Visibility = Visibility.Visible;
-                MainTabs.SelectedItem = TabUsers;
-            }
-            else if (role == "teacher" || role == "преподаватель")
-            {
-                TabTeacherCourses.Visibility = Visibility.Visible;
-                TabStudents.Visibility = Visibility.Visible;
-                TabTeacherStats.Visibility = Visibility.Visible;
-                MainTabs.SelectedItem = TabTeacherCourses;
-            }
-            else
+            // Администратор получает вкладки всех ролей: студента, преподавателя и свои.
+            if (canStudy)
             {
                 TabMyCourses.Visibility = Visibility.Visible;
                 TabProgress.Visibility = Visibility.Visible;
                 TabAchievements.Visibility = Visibility.Visible;
                 TabMyReviews.Visibility = Visibility.Visible;
-                MainTabs.SelectedItem = TabMyCourses;
             }
+            if (canTeach)
+            {
+                TabTeacherCourses.Visibility = Visibility.Visible;
+                TabStudents.Visibility = Visibility.Visible;
+                TabTeacherStats.Visibility = Visibility.Visible;
+            }
+            if (isAdmin)
+            {
+                TabUsers.Visibility = Visibility.Visible;
+                TabAllCourses.Visibility = Visibility.Visible;
+                TabModeration.Visibility = Visibility.Visible;
+                TabAdminStats.Visibility = Visibility.Visible;
+            }
+
+            MainTabs.SelectedItem = isAdmin ? (TabItem)TabUsers
+                                  : canTeach ? (TabItem)TabTeacherCourses
+                                  : TabMyCourses;
         }
 
         private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)

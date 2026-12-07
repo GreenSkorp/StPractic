@@ -41,7 +41,7 @@ public void LoadUsers(string search = "")
                         Id = u.id,
                         FullName = u.full_name,
                         Login = u.login,
-                        Role = u.role,
+                        Role = u.role.name,
                         DateText = u.registration_date.ToString("dd.MM.yyyy")
                     }).ToList();
                 }
@@ -78,12 +78,13 @@ private void UsersGrid_DoubleClick(object sender, MouseButtonEventArgs e)
                 {
                     var u = db.users.FirstOrDefault(x => x.id == user.Id);
                     if (u == null) return;
-                    if (u.role == "Admin" || u.role == "Администратор")
+                    if (RoleHelper.IsAdmin(u))
                     {
                         MessageBox.Show("Нельзя менять роль администратора.");
                         return;
                     }
-                    u.role = newRole;
+                    u.role = db.role.FirstOrDefault(r => r.name == newRole);
+                    u.role_id = u.role.id;
                     db.SaveChanges();
                 }
                 LoadUsers(UserSearchBox.Text.Trim());

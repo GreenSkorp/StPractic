@@ -31,9 +31,8 @@ namespace StPractic
         public string full_name { get; set; }
         public string email { get; set; }
         public string password_hash { get; set; }
-        public string role { get; set; }
+        public int role_id { get; set; }
         public System.DateTime registration_date { get; set; }
-        public string avatar_url { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<courses> courses { get; set; }
@@ -43,6 +42,7 @@ namespace StPractic
         public virtual ICollection<payments> payments { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<reviews> reviews { get; set; }
+        public virtual role role { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<test_results> test_results { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

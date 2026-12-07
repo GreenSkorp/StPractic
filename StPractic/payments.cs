@@ -20,6 +20,13 @@ namespace StPractic
         public decimal amount { get; set; }
         public System.DateTime payment_date { get; set; }
         public string status { get; set; }
+        public string method { get; set; }
+        public string card_holder { get; set; }
+        public string card_number_masked { get; set; }
+        public string card_expiry { get; set; }
+        public string wallet_name { get; set; }
+        public string wallet_number { get; set; }
+        public string phone_number { get; set; }
     
         public virtual courses courses { get; set; }
         public virtual users users { get; set; }
