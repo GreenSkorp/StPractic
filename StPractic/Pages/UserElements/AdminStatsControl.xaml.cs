@@ -70,6 +70,7 @@ namespace StPractic.Pages.UserElements
                     sb.AppendLine($"  — Студентов: {students}");
                     sb.AppendLine($"  — Преподавателей: {teachers}");
                     sb.AppendLine($"  — Администраторов: {admins}");
+                    sb.AppendLine();
                     sb.AppendLine($"Курсов: {coursesCount}");
                     sb.AppendLine($"Языков: {languagesCount}");
                     sb.AppendLine($"Уроков: {lessonsCount}");

@@ -112,13 +112,13 @@ namespace StPractic.Pages.LoginElements
                     string hash = LoginPageControl.GetHash(password);
 
                     db.Database.ExecuteSqlCommand(
-                        "INSERT INTO users (login, password_hash, full_name, email, role, registration_date) " +
+                        "INSERT INTO users (login, password_hash, full_name, email, role_id, registration_date) " +
                         "VALUES (@p0, @p1, @p2, @p3, @p4, @p5)",
                         login,
                         hash,
                         fio,
                         email,
-                        "User",
+                        3,
                         DateTime.Today);
                 }
 
